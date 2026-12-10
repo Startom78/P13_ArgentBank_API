@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useDispatch } from 'react-redux'
+import { loginSuccess } from '../store/authSlice'
 import './login.css'
 
 const API_URL = 'http://localhost:3001/api/v1'
@@ -14,6 +16,7 @@ const MESSAGES = {
 
 function Login() {
     const navigate = useNavigate()
+    const dispatch = useDispatch()
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const [rememberMe, setRememberMe] = useState(false)
@@ -75,6 +78,10 @@ function Login() {
         const token = data.body.token
         const storage = rememberMe ? localStorage : sessionStorage
         storage.setItem('token', token)
+
+        // 5. Mise à jour du store Redux : le Layout récupère le profil
+        //    et le Header affiche alors le prénom + Sign Out
+        dispatch(loginSuccess(token))
 
         setErrors({ email: '', password: '', server: '' })
         navigate('/dashboard')

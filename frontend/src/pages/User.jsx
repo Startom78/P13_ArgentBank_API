@@ -1,3 +1,4 @@
+import { useSelector } from 'react-redux'
 import './user.css'
 
 const accounts = [
@@ -7,13 +8,16 @@ const accounts = [
 ]
 
 function User() {
+    // prénom et nom de l'utilisateur connecté, récupérés depuis le store Redux
+    const user = useSelector((state) => state.auth.user)
+
     return (
         <div className="user-page">
             <div className="user-header">
                 <h1 className="user-title">
                     Welcome back
                     <br />
-                    Amaury le Grand!
+                    {user ? `${user.firstName} ${user.lastName}!` : '…'}
                 </h1>
                 <button type="button" className="edit-button">Edit Name</button>
             </div>
