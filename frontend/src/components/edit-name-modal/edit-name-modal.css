@@ -1,0 +1,98 @@
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.modal {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 340px;
+    padding: 2rem;
+    background-color: #fff;
+    color: #2c3e50;
+    text-align: left;
+}
+
+.modal-close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.75rem;
+    padding: 0;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: #2c3e50;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.modal-title {
+    margin: 0 0 1.5rem;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+.modal-input-wrapper {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+}
+
+.modal-input-wrapper label {
+    font-weight: bold;
+}
+
+.modal-input-wrapper input {
+    padding: 5px;
+    font-size: 1.2rem;
+    border: 1px solid #767676;
+}
+
+.modal-input-wrapper input.input-error {
+    border-color: red;
+}
+
+.modal-submit {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 8px;
+    margin-top: 1rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #fff;
+    background-color: #00bc77;
+    border: 2px solid #00bc77;
+    cursor: pointer;
+}
+
+.modal-submit:hover:not(:disabled) {
+    text-decoration: underline;
+}
+
+.modal-submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.modal-error,
+.modal-info {
+    margin: 0.25rem 0 0;
+    font-size: 0.9rem;
+}
+
+.modal-error {
+    color: red;
+}
+
+.modal-info {
+    color: #2c3e50;
+    text-align: center;
+}

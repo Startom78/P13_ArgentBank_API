@@ -30,6 +30,35 @@ export const fetchUserProfile = createAsyncThunk(
     }
 )
 
+// Met à jour le prénom et/ou le nom de l'utilisateur connecté.
+// `changes` ne contient QUE les champs modifiés, ex. { firstName: 'Tony' }
+export const updateUserProfile = createAsyncThunk(
+    'auth/updateUserProfile',
+    async (changes, { getState, rejectWithValue }) => {
+        const { token } = getState().auth
+        console.log('[Mise à jour] 3. Envoi de la requête PUT /user/profile avec :', changes)
+        try {
+            const response = await fetch(`${API_URL}/user/profile`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${token}`,
+                },
+                body: JSON.stringify(changes),
+            })
+            const data = await response.json()
+            console.log(`[Mise à jour] 4. Réponse du serveur (statut ${response.status}) :`, data)
+            if (!response.ok) {
+                return rejectWithValue(data?.message ?? 'la mise à jour a échoué')
+            }
+            // le serveur renvoie le profil complet tel qu'enregistré dans MongoDB
+            return data.body
+        } catch {
+            return rejectWithValue('la connexion au serveur a échoué')
+        }
+    }
+)
+
 const authSlice = createSlice({
     name: 'auth',
     initialState: {
@@ -63,6 +92,15 @@ const authSlice = createSlice({
                 state.status = 'failed'
                 state.token = null
                 state.user = null
+            })
+            .addCase(updateUserProfile.fulfilled, (state, action) => {
+                // le store est mis à jour : le titre du dashboard et le Header
+                // se re-rendent automatiquement avec le nouveau nom
+                state.user = { ...state.user, ...action.payload }
+                console.log('[Mise à jour] 5. Store Redux mis à jour, nouvel utilisateur :', {
+                    firstName: state.user.firstName,
+                    lastName: state.user.lastName,
+                })
             })
     },
 })
